@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Checkout</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="cart-header">FlipCart</a>
+      <a href="cart.html" class="cart-bag">
+        <i class="ri-shopping-bag-line"></i>
+        <span class="cart-item-count"></span>
+      </a>
+    </nav>
+
+    <div class="checkout">
+      <div class="checkout-steps">
+        <span class="step active" data-step="1">1. Address</span>
+        <span class="step" data-step="2">2. Payment</span>
+        <span class="step" data-step="3">3. Confirmation</span>
+      </div>
+
+      <!-- Step 1: Address -->
+      <div class="checkout-section address-section active" id="address-section">
+        <h2>Delivery Address</h2>
+        <form id="address-form">
+          <input type="text" id="fullname" placeholder="Full Name" required />
+          <input type="tel" id="phone" placeholder="Phone Number" required />
+          <input
+            type="text"
+            id="addressLine"
+            placeholder="Address (House no, Street, Area)"
+            required
+          />
+          <div class="form-row">
+            <input type="text" id="city" placeholder="City" required />
+            <input type="text" id="state" placeholder="State" required />
+            <input type="text" id="pincode" placeholder="Pincode" required />
+          </div>
+          <button type="submit" class="btn">Continue to Payment</button>
+        </form>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div class="checkout-section payment-section" id="payment-section">
+        <h2>Select Payment Method</h2>
+
+        <div class="order-summary" id="order-summary">
+          <!-- filled by JS -->
+        </div>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="phonepay" />
+            <i class="ri-smartphone-line"></i>
+            <span>PhonePe / UPI</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" />
+            <i class="ri-truck-line"></i>
+            <span>Cash on Delivery</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="credit" />
+            <i class="ri-bank-card-line"></i>
+            <span>Credit Card</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="debit" />
+            <i class="ri-bank-card-2-line"></i>
+            <span>Debit Card</span>
+          </label>
+        </div>
+
+        <div id="card-details" class="card-details" style="display: none">
+          <input
+            type="text"
+            id="cardNumber"
+            placeholder="Card Number"
+            maxlength="16"
+          />
+          <div class="form-row">
+            <input type="text" id="cardExpiry" placeholder="MM/YY" />
+            <input type="text" id="cardCvv" placeholder="CVV" maxlength="3" />
+          </div>
+        </div>
+
+        <button id="place-order-btn" class="btn">Place Order</button>
+      </div>
+
+      <div
+        class="checkout-section confirmation-section"
+        id="confirmation-section"
+      >
+        <i class="ri-checkbox-circle-fill success-icon"></i>
+        <h2>Order Confirmed!</h2>
+        <p>Order ID: <strong id="confirm-order-id"></strong></p>
+        <p>Thank you, <span id="confirm-name"></span>!</p>
+        <p>Delivering to <span id="confirm-address"></span></p>
+        <p>Payment Method: <span id="confirm-payment"></span></p>
+        <p>Total Paid: <strong id="confirm-total"></strong></p>
+        <p>Estimated delivery: <strong>5-7 working days</strong></p>
+        <a href="index.html" class="btn">Continue Shopping</a>
+      </div>
+    </div>
+
+    <script src="checkout.js"></script>
+  </body>
+</html>

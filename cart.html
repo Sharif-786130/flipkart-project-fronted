@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+   <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+</head>
+<body>
+     <nav>
+        <a href="index.html" class="cart-header">FlipCart</a>
+
+        <a href="cart.html" class="cart-bag">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="cart-item-count"></span>
+        </a>
+    </nav>
+    
+    <div class="cart">
+        <div class="cart-table-header">
+            <span>Products</span>
+            <span>Price</span>
+            <span>quantity</span>
+            <span>Total</span>
+            <span>Remove</span>
+        </div>
+
+        <div class="cart-items">
+            <div class="cart-item">
+                <div class="product">
+                    <img src="/filpcart/images/product1_green_1.jpg" alt="">
+                    <div class="item-detail">
+                        <p></p>
+                        <div class="size-color-box">
+                            <span class="size">L</span>
+                            <span class="color">Green</span>
+                        </div>
+                    </div>
+                </div>
+                <span class="price">$100</span>
+                <div class="quantity"><input type='number'value='1' min="1"></div>
+                <span class="total-price">$100</span>
+                <button class="remove"><i class="ri-close-large-line"></i></button>
+            </div>
+        </div>
+
+        <div class="cart-total">
+            <h3>Cart Total</h3>
+            <p>SubTotal <span class="subtotal">$0</span></p>
+            <p>Delivery Fee <span>Free</span></p>
+            <p>Grand Total<span class="grand-total">$0</span></p>
+            <button class="btn">Process to Checkout</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
